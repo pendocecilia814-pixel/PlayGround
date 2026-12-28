@@ -64,7 +64,7 @@ ctx.strokeStyle='rgba(255,255,255,.82)';ctx.lineWidth=2;ctx.beginPath();ctx.move
 // field markings
 function line(a,b){let p1=project(a[0],a[1]),p2=project(b[0],b[1]);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke()}ctx.beginPath();let mp1=project(field.w/2,0),mp2=project(field.w/2,field.h);ctx.moveTo(mp1.x,mp1.y);ctx.lineTo(mp2.x,mp2.y);ctx.stroke();ctx.beginPath();for(let i=0;i<=40;i++){let ang=i/40*Math.PI*2,p=project(field.w/2+100*Math.cos(ang),field.h/2+100*Math.sin(ang));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke();line([150,174],[150,386]);line([150,174],[0,174]);line([150,386],[0,386]);line([850,174],[850,386]);line([850,174],[1000,174]);line([850,386],[1000,386]);
 // goals
-function goal(side){let x=side?1000:0,y1=field.h*.31,y2=field.h*.69,h=110;let p1=project(x,y1),p2=project(x,y2),p3=project(x,y1,h),p4=project(x,y2,h);let depth=side?58:-58;let d1=project(x+depth,y1,h),d2=project(x+depth,y2,h),d3=project(x+depth,y1),d4=project(x+depth,y2);
+function goal(side){let x=side?1000:0,y1=field.h*.31,y2=field.h*.69,h=110;let p1=project(x,y1),p2=project(x,y2),p3=project(x,y1,h),p4=project(x,y2,h);let inward=side?-1:1,depth=-inward*58; // Openings face inward along the pitch's long axislet d1=project(x+depth,y1,h),d2=project(x+depth,y2,h),d3=project(x+depth,y1),d4=project(x+depth,y2);
 // goal net
 ctx.strokeStyle='rgba(220,235,238,.32)';ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=8;i++){let t=i/8,a=project(x+depth*t/8,y1,h),b=project(x+depth*t/8,y2,h);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}for(let i=0;i<=7;i++){let t=i/7,a=project(x+depth,y1+(y2-y1)*t),b=project(x,y1+(y2-y1)*t);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}ctx.stroke();
 // net back and side outlines
